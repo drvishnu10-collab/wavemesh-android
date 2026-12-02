@@ -1,0 +1,43 @@
+plugins {
+    id("com.android.application") version "8.7.2" apply false
+    id("org.jetbrains.kotlin.android") version "2.0.21" apply false
+    id("org.jetbrains.kotlin.plugin.compose") version "2.0.21" apply false
+}
+
+org.gradle.jvmargs=-Xmx2048m -Dfile.encoding=UTF-8
+android.useAndroidX=true
+android.nonTransitiveRClass=true
+
+# WaveMesh Sync — Android Multi-Speaker Bluetooth Audio
+
+## Build APK Without Installing Android Studio (GitHub Cloud)
+1. Create a free repository on GitHub and upload all unzipped files from this folder.
+2. Open the repository's **Actions** tab and click **Build WaveMesh Android APK** -> **Run workflow**.
+3. After ~2 minutes, download the **WaveMesh-debug-apk** artifact and open `app-debug.apk` on your Android phone.
+
+## Or Open in Android Studio
+Open this folder directly in Android Studio Ladybug (or newer), let Gradle sync, and choose **Build > Build APK(s)**.
+
+## Included Capabilities
+1. LE Audio Auracast Broadcast (Android 13+ / API 33+) via `BluetoothLeBroadcast` & `BluetoothLeBroadcastAssistant`.
+2. Per-speaker latency compensation & hardware `AudioTimestamp` alignment via `SyncAudioEngine.kt`.
+3. Multi-phone Wi-Fi/Hotspot clock sync via `LanRelaySyncEngine.kt` for pairing older classic A2DP Bluetooth speakers.
+
+pluginManagement {
+    repositories {
+        google()
+        mavenCentral()
+        gradlePluginPortal()
+    }
+}
+
+dependencyResolutionManagement {
+    repositoriesMode.set(RepositoriesMode.FAIL_ON_PROJECT_REPOS)
+    repositories {
+        google()
+        mavenCentral()
+    }
+}
+
+rootProject.name = "WaveMeshSync"
+include(":app")
